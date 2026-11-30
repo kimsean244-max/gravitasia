@@ -4131,7 +4131,7 @@ function addCrystal(x, y, z) {
   group.add(glow);
   group.position.set(x, y, z);
   scene.add(group);
-  crystals.push({ x, y, z, baseY: y, phase: crystals.length * 1.7, group, collected: false });
+  crystals.push({ x, y, z, baseY: y, phase: crystals.length * 1.7, group, glow, collected: false });
 }
 
 function setupCrystals() {
@@ -4196,6 +4196,8 @@ function updateCrystals(dt) {
     if (c.collected) continue;
     c.group.rotation.y += dt * 0.9;
     c.group.position.y = c.baseY + Math.sin(crystalClock * 1.4 + c.phase) * 0.16;
+    const glowScale = 2.6 * (1 + Math.sin(crystalClock * 2.0 + c.phase) * 0.18);
+    c.glow.scale.set(glowScale, glowScale, 1);
   }
 }
 
