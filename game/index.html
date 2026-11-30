@@ -4195,7 +4195,7 @@ function updateCrystals(dt) {
   for (const c of crystals) {
     if (c.collected) continue;
     c.group.rotation.y += dt * 0.9;
-    c.group.position.y = c.baseY + Math.sin(crystalClock * 1.4 + c.phase) * 0.16;
+    c.group.position.y = c.baseY + Math.sin(crystalClock * 1.4 + c.phase) * 0.2;
     const glowScale = 2.6 * (1 + Math.sin(crystalClock * 2.0 + c.phase) * 0.18);
     c.glow.scale.set(glowScale, glowScale, 1);
   }
